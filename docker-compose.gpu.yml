@@ -1,0 +1,11 @@
+# NVIDIA GPU override (RTX 4050 6GB via Docker Desktop + WSL2).
+# Enabled through COMPOSE_FILE in .env. Remove it from COMPOSE_FILE for CPU-only mode.
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

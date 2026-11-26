@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* ---------- fonts (self-hosted, same files as the portfolio) ---------- */
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url(/fonts/instrument-serif-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 400; font-display: swap; src: url(/fonts/space-grotesk-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 500; font-display: swap; src: url(/fonts/space-grotesk-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url(/fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url(/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 500; font-display: swap; src: url(/fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2"); }
+
+/* Same design tokens as the portfolio: near-black, warm off-white, orange + blue accents. */
+@theme {
+  --color-bg: #050506;
+  --color-panel: #0a0b10;
+  --color-panel-2: #12131a;
+  --color-line: rgb(244 242 238 / 0.13);
+  --color-line-2: rgb(244 242 238 / 0.24);
+  --color-ink: #f4f2ee;
+  --color-muted: rgb(244 242 238 / 0.58);
+  --color-faint: rgb(244 242 238 / 0.32);
+  --color-accent: #ff7a2f;
+  --color-accent-ink: #000000;
+  --color-blue: #3d5afe;
+  --color-pos: #5fd39a;
+  --color-neg: #ff5a5f;
+  --color-neu: #9a9ca6;
+  --color-crit: #ff4d7d;
+  --color-info: #7b8fff;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --breakpoint-xs: 26rem;
+  --ease-out-expo: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root { --pad: clamp(16px, 4.2vw, 72px); --ease: cubic-bezier(0.2, 0.8, 0.2, 1); color-scheme: dark; }
+
+html { background: var(--color-bg); -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+#root { min-height: 100dvh; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--color-accent); color: #000; }
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Mono caps label: the portfolio's section-label voice. */
+.label { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+/* Serif display: italic words pick up the orange accent. */
+.display { font-family: var(--font-serif); font-weight: 400; line-height: 0.98; letter-spacing: -0.015em; }
+.display em { font-style: italic; color: var(--color-accent); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgb(244 242 238 / 0.18); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- ambient layers ---------- */
+.spot {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(520px circle at var(--mx, 70%) var(--my, 20%), rgb(61 90 254 / 0.12), transparent 62%),
+    radial-gradient(900px circle at 100% 0%, rgb(255 122 47 / 0.05), transparent 60%);
+}
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; pointer-events: none; }
+.progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--color-blue), var(--color-accent)); transform: scaleX(0); transform-origin: left; }
+
+/* ---------- buttons: pill with the portfolio's slide-up fill on hover ---------- */
+.btn { position: relative; overflow: hidden; isolation: isolate; transition: color 0.45s var(--ease), border-color 0.3s; }
+.btn::before { content: ""; position: absolute; inset: 0; background: var(--fill, var(--color-ink)); transform: translateY(101%); transition: transform 0.55s var(--ease); z-index: -1; border-radius: inherit; }
+.btn:not(:disabled):hover::before { transform: none; }
+
+/* ---------- nav links: underline sweep ---------- */
+.nav-link { position: relative; }
+.nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease); }
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); transform-origin: left; }
+
+/* ---------- section head rule draws in ---------- */
+.rule { flex: 1; height: 1px; background: var(--color-line); transform-origin: left; animation: draw 1.4s var(--ease) both; }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Route enter + staggered reveal for top-level blocks of a page. */
+.page-in > * { animation: rise 0.8s var(--ease) both; }
+.page-in > *:nth-child(2) { animation-delay: 0.06s; }
+.page-in > *:nth-child(3) { animation-delay: 0.12s; }
+.page-in > *:nth-child(4) { animation-delay: 0.18s; }
+.page-in > *:nth-child(n+5) { animation-delay: 0.24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* A newly arrived row: the single deliberate motion in the app, tied to a real event. */
+@keyframes arrive { from { background: color-mix(in srgb, var(--color-accent) 22%, transparent); } to { background: transparent; } }
+.arrive { animation: arrive 2.4s ease-out 1; }
+
+@keyframes pulse-dot { 0%, 100% { opacity: 1 } 50% { opacity: 0.35 } }
+.live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+/* Full-screen menu (mobile / tablet) */
+.menu { position: fixed; inset: 0; z-index: 45; background: rgb(5 5 6 / 0.97); display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 80px var(--pad) 40px; overflow-y: auto;
+  clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.8s var(--ease), visibility 0s 0.8s; }
+.menu.open { clip-path: inset(0); visibility: visible; transition: clip-path 0.8s var(--ease); }
+
+.safe-b { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-t { padding-top: env(safe-area-inset-top, 0px); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .live-dot { animation: none !important; }
+}
